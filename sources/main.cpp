@@ -1,4 +1,7 @@
-#include "raylib.h"
+
+extern "C"{
+    #include "raylib.h"
+}
 
 #define SCREEN_WIDTH (800)
 #define SCREEN_HEIGHT (450)
@@ -7,6 +10,7 @@
 
 int main(void)
 {
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, WINDOW_TITLE);
     SetTargetFPS(60);
 
@@ -18,8 +22,11 @@ int main(void)
 
         ClearBackground(RAYWHITE);
 
-        const int texture_x = SCREEN_WIDTH / 2 - texture.width / 2;
-        const int texture_y = SCREEN_HEIGHT / 2 - texture.height / 2;
+        const int screen_width = GetScreenWidth();
+        const int screen_height = GetScreenHeight();
+        
+        const int texture_x = screen_width / 2 - texture.width / 2;
+        const int texture_y = screen_height / 2 - texture.height / 2;
         DrawTexture(texture, texture_x, texture_y, WHITE);
 
         const char* text = "OMG! IT WORKS!";

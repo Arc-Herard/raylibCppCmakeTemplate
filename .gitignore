@@ -6,3 +6,6 @@ bin/
 build/
 out/
 CMakeSettings.json
+
+# from zed workflow
+.cache\clangd\index

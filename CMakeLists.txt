@@ -1,6 +1,11 @@
-cmake_minimum_required(VERSION 3.5)
-project(my_raylib_game C)
-set(CMAKE_C_STANDARD 99)
+cmake_minimum_required(VERSION 3.24)
+
+project(game CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# to export compile commands for use with tools like clangd
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON) 
 
 # Adding Raylib
 include(FetchContent)
@@ -15,12 +20,14 @@ FetchContent_Declare(
     GIT_REPOSITORY "https://github.com/raysan5/raylib.git"
     GIT_TAG "master"
     GIT_PROGRESS TRUE
+    # Only fetch the latest commit (shallow clone)
+    GIT_SHALLOW TRUE 
 )
 
 FetchContent_MakeAvailable(raylib)
 
 # Adding our source files
-file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/sources/*.c") # Define PROJECT_SOURCES as a list of all source files
+file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/sources/*.cpp") # Define PROJECT_SOURCES as a list of all source files
 set(PROJECT_INCLUDE "${CMAKE_CURRENT_LIST_DIR}/sources/") # Define PROJECT_INCLUDE to be the path to the include directory of the project
 
 # Declaring our executable
