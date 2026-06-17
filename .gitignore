@@ -9,3 +9,4 @@ CMakeSettings.json
 
 # from zed workflow
 .cache\clangd\index
+.cache/clangd/index
