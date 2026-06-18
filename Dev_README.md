@@ -2,17 +2,57 @@ original template source: https://github.com/SasLuca/raylib-cmake-template
 (this version is edited for modern standards and to work with Zed, no heavy IDE needed (aka Visual Slop)) - archie
 
 + GIT_SHALLOW true (CMakeLists.txt, to make sure the cloned repository only contains the latest commits)
++ cmake 3.24 , c++23
 
 [useful notes]
 also read the Template_Readme.md for more information on the original template.
 
-# terminal commands (used on windows powershell but should work on linux and macOS)
+# commands (used on windows powershell but should work on linux and macOS)
 removes and cleans the build directory: cmake -E rm -rf build
-## build instructions
-to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): cmake -B build -G "Unix Makefiles" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+## build instructions for desktop
+(make sure to install Ninja: https://github.com/ninja-build/ninja/releases).
+to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 
 Build config: cmake -B build 
 
 subsequent builds: cmake --build build
 
 run the executable: ./build/game
+
+## build instructions for web
+make sure to install emscripten: https://emscripten.org/docs/getting_started/downloads.html
+(just follow the instructions)
+
+make sure to set the EMSDK environment variable in current terminal session: 
+cd c:/Path/to/emsdk (change with the actual installation path).
+then: ./emsdk activate latest
+
+then cd into the project directory: cd c:/Path/to/pet_game (change with the actual project path)
+
+### 1. Clear build directory
+cmake -E rm -rf build
+
+### 2. Configure passing your Emscripten parameters
+cmake -B build -G "Ninja" -DCMAKE_TOOLCHAIN_FILE="C:/Users/Archie/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake" -DPLATFORM=Web
+
+### 3. Build production packages
+cmake --build build
+
+### 4. zip
+cd build
+#### then..
+Compress-Archive -Path index.html, game.js, game.wasm, game.data -DestinationPath game.zip
+
+## basic git flow
+### Submit changes:
+#### Pull latest changes before anything else, prevents conflicts
+- git pull origin main 
+
+- git add .
+
+- git commit -m "changes"
+
+- git push origin main
+
+
+  
