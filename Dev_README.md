@@ -17,14 +17,14 @@ to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/
 ``` powershell
 cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 ```
-
 subsequent builds:
 ``` powershell
 cmake --build build
 ```
-
-run the executable: ./build/game
-
+run the executable: 
+```powershell
+./build/game
+```
 ## build instructions for web
 main structure from: https://www.raylib.com/examples/core/loader.html?name=core_window_web
 used shell.html as the shell template for the index.html
