@@ -12,10 +12,15 @@ removes and cleans the build directory: cmake -E rm -rf build
 
 ## build instructions for desktop
 (make sure to install Ninja: https://github.com/ninja-build/ninja/releases).
-to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): 
 
 '''powershell
-subsequent builds: cmake --build build
+cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+'''
+
+subsequent builds:
+'''powershell
+cmake --build build
 '''
 
 run the executable: ./build/game
