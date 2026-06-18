@@ -8,8 +8,10 @@ original template source: https://github.com/SasLuca/raylib-cmake-template
 also read the Template_Readme.md for more information on the original template.
 
 # commands (used on windows powershell but should work on linux and macOS)
-removes and cleans the build directory: cmake -E rm -rf build
-
+removes and cleans the build directory: 
+``` powershell
+cmake -E rm -rf build
+```
 ## build instructions for desktop
 (make sure to install Ninja: https://github.com/ninja-build/ninja/releases).
 to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): 

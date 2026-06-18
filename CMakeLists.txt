@@ -45,6 +45,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${PROJECT_INCLUDE})
 target_link_libraries(${PROJECT_NAME} PRIVATE raylib)
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC ASSETS_PATH="./assets/") 
+target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wshadow) # for clear errors 
  
 # --- WEB ASSEMBLY CONFIGURATIONS ---
 if(PLATFORM STREQUAL "Web")
