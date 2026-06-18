@@ -14,14 +14,13 @@ removes and cleans the build directory: cmake -E rm -rf build
 (make sure to install Ninja: https://github.com/ninja-build/ninja/releases).
 to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 
-Build config: cmake -B build 
-
-subsequent builds: cmake --build build
+'''subsequent builds: cmake --build build'''
 
 run the executable: ./build/game
 
 ## build instructions for web
 main structure from: https://www.raylib.com/examples/core/loader.html?name=core_window_web
+used shell.html as the shell template for the index.html
 
 make sure to install emscripten: https://emscripten.org/docs/getting_started/downloads.html
 (just follow the instructions, 'Recommend using edge to read the docs as i experienced issues with chrome' - arc)
@@ -35,7 +34,7 @@ then cd into the project directory: cd c:/Path/to/pet_game (change with the actu
 ### 1. Clear build directory
 cmake -E rm -rf build
 
-### 2. Configure passing your Emscripten parameters
+### 2. Clean Rebuild with Emscripten parameters
 cmake -B build -G "Ninja" -DCMAKE_TOOLCHAIN_FILE="C:/Users/Archie/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake" -DPLATFORM=Web
 
 ### 3. Build production packages
