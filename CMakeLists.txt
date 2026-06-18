@@ -62,5 +62,6 @@ if(PLATFORM STREQUAL "Web")
         "-sASYNCIFY"
         "--preload-file=${CMAKE_CURRENT_SOURCE_DIR}/assets@assets" # Maps local folder to virtual root /assets
         "-sSINGLE_FILE=0"  # FORCE asset and code into separate files
+        "--shell-file=${CMAKE_CURRENT_SOURCE_DIR}/shell.html"
     ) 
 endif()

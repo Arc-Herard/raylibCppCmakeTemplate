@@ -4,11 +4,12 @@ original template source: https://github.com/SasLuca/raylib-cmake-template
 + GIT_SHALLOW true (CMakeLists.txt, to make sure the cloned repository only contains the latest commits)
 + cmake 3.24 , c++23
 
-[useful notes]
+# [useful notes]
 also read the Template_Readme.md for more information on the original template.
 
 # commands (used on windows powershell but should work on linux and macOS)
 removes and cleans the build directory: cmake -E rm -rf build
+
 ## build instructions for desktop
 (make sure to install Ninja: https://github.com/ninja-build/ninja/releases).
 to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
@@ -20,8 +21,10 @@ subsequent builds: cmake --build build
 run the executable: ./build/game
 
 ## build instructions for web
+main structure from: https://www.raylib.com/examples/core/loader.html?name=core_window_web
+
 make sure to install emscripten: https://emscripten.org/docs/getting_started/downloads.html
-(just follow the instructions)
+(just follow the instructions, 'Recommend using edge to read the docs as i experienced issues with chrome' - arc)
 
 make sure to set the EMSDK environment variable in current terminal session: 
 cd c:/Path/to/emsdk (change with the actual installation path).
