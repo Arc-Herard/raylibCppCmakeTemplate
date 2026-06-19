@@ -10,8 +10,8 @@ extern "C"{
     #include <emscripten.h>
 #endif
 
-#define SCREEN_WIDTH (800)
-#define SCREEN_HEIGHT (450)
+#define SCREEN_WIDTH (800.f)
+#define SCREEN_HEIGHT (450.f)
 
 #define WINDOW_TITLE "Window title"
 
