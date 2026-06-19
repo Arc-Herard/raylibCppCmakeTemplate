@@ -1,4 +1,4 @@
-# for Cookie jam 4 https://itch.io/jam/cookie-jam-4
+# template for raylib with Cmake for Web and Dekstop builds
 
 ## Prerequisites:
 - Cmake 4. and Ninja 
