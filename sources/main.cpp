@@ -1,3 +1,5 @@
+// minimal example for both web and desktop targets
+// 
 
 
 extern "C"{

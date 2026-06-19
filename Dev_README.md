@@ -1,13 +1,9 @@
 original template source: https://github.com/SasLuca/raylib-cmake-template
 (this version is edited for modern standards and to work with Zed, no heavy IDE needed (aka Visual Slop)) - archie
 
-+ GIT_SHALLOW true (CMakeLists.txt, to make sure the cloned repository only contains the latest commits)
-+ cmake 3.24 , c++23
-
 # [useful notes]
 also read the Template_Readme.md for more information on the original template.
-
-# commands (used on windows powershell but should work on linux and macOS)
+# commands (used on windows powershell but should work on linux and macOS, proceed with caution and know your machine)
 removes and cleans the build directory: 
 ``` powershell
 cmake -E rm -rf build
@@ -15,7 +11,6 @@ cmake -E rm -rf build
 ## build instructions for desktop
 (make sure to install Ninja: https://github.com/ninja-build/ninja/releases).
 to use Ninja(cmake backend) and clang(llvm c compiler) instead of VS2022 & MSVC/gcc (recommeded): 
-
 ``` powershell
 cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 ```
@@ -65,5 +60,7 @@ Compress-Archive -Path index.html, game.js, game.wasm, game.data -DestinationPat
 
 - git push origin main
 
+using just is recommended: https://just.systems/man/en/quick-start.html
+(automates most commands used in this project)
 
-  
+
