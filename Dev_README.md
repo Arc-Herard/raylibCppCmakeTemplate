@@ -51,12 +51,13 @@ Compress-Archive -Path index.html, game.js, game.wasm, game.data -DestinationPat
 
 ## basic git flow
 ### Submit changes:
-#### Pull latest changes before anything else, prevents conflicts
-- git pull origin main 
+#### Pull latest changes before anything else, prevents conflicts 
 
 - git add .
 
 - git commit -m "changes"
+
+- git pull origin main
 
 - git push origin main
 
