@@ -18,7 +18,7 @@ clean-build-web:
 git-submit changes:
   git add .
   git commit -m "{{changes}}"
-  git pull origin main
+  -git pull origin main
   git push origin main
 
 
