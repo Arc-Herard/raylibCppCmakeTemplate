@@ -53,21 +53,28 @@ Compress-Archive -Path index.html, game.js, game.wasm, game.data -DestinationPat
 ### Submit changes:
 #### Pull latest changes before anything else, prevents conflicts 
 
-- git add .
+1 - git add .
 
-- git commit -m "changes"
+2 - git commit -m "changes"
 
-- git pull origin main
+3 - git pull origin main
 
-- git push origin main
+4 - git push origin main
 
 #### to confirm merges (prompted to add a message to explain the merge):
 - press ESC and type: :wq
 
 # using just is recommended (automates most commands used in this project): https://just.systems/man/en/quick-start.html 
 make sure to install it first or use the Justfile zed extension
+## clean build
+### Desktop
+- just clean-build-desktop 
+### Web
+- just clean-build-web
+### rebuild
+- just build
 
-#### Submit changes using just:
+## Submit changes to github using just:
 - just git-submit "changes"
 
 
