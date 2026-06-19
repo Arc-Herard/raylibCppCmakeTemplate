@@ -4,7 +4,7 @@ Build:
   cmake --build build
   
 clean-build-desktop:
-  -cmake -E rm -rf build # fails silently if /build doesnt exist
+  -cmake -E rm -rf build # silent fail if /build doesnt exist
   cmake -B build -G "Ninja" -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
   just Build
 

@@ -1,6 +1,6 @@
 // minimal example for both web and desktop targets
-// 
-
+// Check Dev_Readme.md for more details on using the project
+// ...Check LICENSE as well
 
 extern "C"{
     #include "raylib.h"
