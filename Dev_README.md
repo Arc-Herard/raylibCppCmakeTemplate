@@ -61,7 +61,13 @@ Compress-Archive -Path index.html, game.js, game.wasm, game.data -DestinationPat
 
 - git push origin main
 
-using just is recommended: https://just.systems/man/en/quick-start.html
-(automates most commands used in this project)
+#### to confirm merges (prompted to add a message to explain the merge):
+- press ESC and type: :wq
+
+# using just is recommended (automates most commands used in this project): https://just.systems/man/en/quick-start.html 
+make sure to install it first or use the Justfile zed extension
+
+#### Submit changes using just:
+- just git-submit "changes"
 
 
